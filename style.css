@@ -1,0 +1,159 @@
+body {
+    background-color: #1a121c;
+    color: #ffffff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 80px;
+    background-color: #150d17;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 40px;
+    gap: 30px;
+}
+
+.sidebar .icon {
+    font-size: 24px;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: 0.3s;
+}
+
+.sidebar .icon.active, .sidebar .icon:hover {
+    opacity: 1;
+    color: #a855f7; /* Violet de ta maquette */
+}
+
+/* Contenu */
+.content {
+    flex: 1;
+    padding: 40px;
+}
+
+h1 {
+    font-weight: 300;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+/* Filtre */
+.filter-container input {
+    width: 300px;
+    padding: 10px 15px;
+    background-color: #2d2030;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    outline: none;
+    margin-bottom: 40px;
+}
+
+/* Grille */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background-color: #38293b;
+    aspect-ratio: 1 / 1;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: scale(1.03);
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-title {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background: rgba(0,0,0,0.6);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+/* Container global de recherche */
+.filter-section {
+    margin-bottom: 40px;
+    position: relative;
+}
+
+.search-wrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    background-color: #2d2030;
+    border-radius: 5px;
+    width: 320px;
+    padding-left: 10px;
+}
+
+/* Le bouton triangle blanc */
+.arrow-btn {
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 12px;
+    cursor: pointer;
+    padding: 10px;
+    outline: none;
+    transition: transform 0.2s ease;
+}
+
+/* Le champ de texte à côté */
+.search-wrapper input {
+    width: 100%;
+    padding: 10px 10px 10px 5px;
+    background: transparent;
+    border: none;
+    color: white;
+    outline: none;
+}
+
+/* Liste des suggestions sous la barre */
+.suggestions-list {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    width: 100%;
+    background-color: #2d2030;
+    border-radius: 5px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    display: none; /* Caché par défaut */
+    z-index: 100;
+    overflow: hidden;
+}
+
+.suggestion-item {
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.suggestion-item:hover {
+    background-color: #38293b;
+    color: #a855f7;
+}
