@@ -1,10 +1,8 @@
 <?php
-try {
-    $db = new PDO('mysql:host=localhost;dbname=portfolio3;charset=utf8', 'root', '');
-    $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-} catch (Exception $e) { die('Erreur : ' . $e->getMessage()); }
+// INCLUSION DE LA CONNEXION UNIQUE
+require_once 'db.php';
 
-// NOUVEAU : On trie par l'ordre défini (plus petit au plus grand, ou inversement selon ta préférence)
+// Le reste de ton code reste identique et utilise le $db de ton fichier db.php !
 $query = $db->query('SELECT * FROM projets ORDER BY ordre ASC, id DESC');
 $projets = $query->fetchAll(PDO::FETCH_ASSOC);
 ?>

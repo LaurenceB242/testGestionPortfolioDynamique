@@ -14,14 +14,12 @@ if (!isset($_SESSION['admin_connecte']) || $_SESSION['admin_connecte'] !== true)
     exit();
 }
 
+// INCLUSION DE LA CONNEXION UNIQUE
+require_once 'db.php';
+
 if (!isset($_SESSION['admin_connecte']) || $_SESSION['admin_connecte'] !== true) {
     header('Location: login.php'); exit();
 }
-
-try {
-    $db = new PDO('mysql:host=localhost;dbname=portfolio3;charset=utf8', 'root', '');
-    $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-} catch (Exception $e) { die('Erreur : ' . $e->getMessage()); }
 
 // --- API AJAX : TRAITEMENT DE LA MISE À JOUR DE L'ORDRE ---
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_SERVER['CONTENT_TYPE']) && strpos($_SERVER['CONTENT_TYPE'], 'application/json') !== false) {

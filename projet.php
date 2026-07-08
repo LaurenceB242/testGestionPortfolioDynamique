@@ -1,9 +1,6 @@
 <?php
 // 1. Connexion BDD
-try {
-    $db = new PDO('mysql:host=localhost;dbname=portfolio3;charset=utf8', 'root', '');
-} catch (Exception $e) { die('Erreur : ' . $e->getMessage()); }
-
+require_once 'db.php';
 // 2. Vérification et récupération de l'ID passé dans l'URL
 if (!isset($_GET['id']) || empty($_GET['id'])) {
     header('Location: index.php'); // Redirection si pas d'ID
